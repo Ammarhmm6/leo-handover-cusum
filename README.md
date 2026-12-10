@@ -87,7 +87,7 @@ sr_theory.py              analytical model: SR ratio law, NP thresholds, CUSUM A
 ele6701_project_graphs.py constellation, beams, channel; live A3 / NP / CHO handover functions
 bench.py                  same-trace benchmark: CUSUM vs A3 + L3 + TTT and CHO + TTT (Table III, Fig. 4)
 system_benchmark.py       system-level benchmark with the NP detectors (NP rows, per-epoch ROC)
-validate_theory.py        Table I, Table II / Fig. 2 and the analytic ROC
+validate_theory.py        NP threshold table, theory vs Monte Carlo table (paper Table I), Fig. 2, analytic ROC
 make_figures.py           Fig. 3 (ROC), Fig. 4 (trade-off), supplementary system figure; also redraws Fig. 2
 plot_style.py             shared IEEE figure style (fonts, line styles, PDF+PNG export)
 handover_visualizer.py    animated demonstration (not used for any number in the report)
@@ -105,18 +105,18 @@ Python 3.11 or newer should work. `bench.py` and `system_benchmark.py` need abou
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Tests
 
 ```bash
-pytest
+python -m pytest
 ```
 
 74 tests, a few seconds in total. They check the detector rules, the metric definitions (including the
 correct / wrong-target / false classes and the handover delay on small synthetic traces), the result-file schema
-and the analytical model against Table I and Table II. The tests never import the simulator or the campaign
+and the analytical model against the NP threshold and theory vs Monte Carlo values. The tests never import the simulator or the campaign
 scripts and never compute the threshold tables.
 
 ## Reproduce every figure and table
@@ -127,13 +127,13 @@ Apple M4 Pro (a slower laptop can take 3-4 times longer).
 
 | Report item | Command | Output (under `results/`) | Runtime |
 |---|---|---|---|
-| Unit tests | `pytest` | terminal only | a few seconds |
+| Unit tests | `python -m pytest` | terminal only | a few seconds |
 | Table III and Fig. 4, realistic channel (10 dB SNR, 4 dB shadowing, 4 passes x 10 seeds) | `python bench.py` | `snr-10_shadow-4_p4_s10/` | about 4-5 min |
 | Table III and Fig. 4, original channel (no noise, no shadowing, 4 passes x 10 seeds) | `python bench.py --snr-db inf --shadow-db 0` | `snr-inf_shadow-0_p4_s10/` | about 4-5 min |
 | Single-pass check on the original channel (1 pass x 10 seeds) | `python bench.py --snr-db inf --shadow-db 0 --passes 1` | `snr-inf_shadow-0_p1_s10/` | about 1-4 min |
 | NP rows of the results table, per-epoch ROC data | `python system_benchmark.py --h-locked results/snr-inf_shadow-0_p1_s10/h_locked.json` | `system/` | about 7 min |
-| Table I, Table II and Fig. 2, analytic ROC | `python validate_theory.py` | `theory/` | about 0.5 min |
-| Fig. 3 (ROC), Fig. 4 (both channels), supplementary system figure; redraws Fig. 2 | `python make_figures.py` | `figures/` and `theory/validation.png|.pdf` | seconds |
+| NP threshold table, theory vs Monte Carlo table (paper Table I), Fig. 2, analytic ROC | `python validate_theory.py` | `theory/` | about 0.5 min |
+| Fig. 3 (ROC), Fig. 4 (both channels), supplementary system figure; redraws Fig. 2 | `python make_figures.py` | `figures/` and `theory/validation.png` | seconds |
 
 The three `bench.py` commands, exactly:
 
@@ -171,14 +171,15 @@ epochs, and `DIAG CUSUM h=1.25`.
 `plot_style.py` sets one IEEE style for every paper figure: 8-9 pt serif fonts, a 3.4 in panel width
 (7.16 in for two-panel figures), and a distinct marker and line style for each detector so the plots remain
 readable in black and white. `make_figures.py` and `validate_theory.py` both use it. Each figure is written as a
-vector PDF and a 300 dpi PNG, with the same base name, in the same folder.
+300 dpi PNG. The scripts also write a vector PDF with the same base name, but PDF files are not committed to
+this repository (`.gitignore`), so only the PNG files are shipped.
 
 | File (under `results/`) | Report item | Notes |
 |---|---|---|
-| `figures/roc.png`, `.pdf` | Fig. 3, per-epoch ROC | Every detector is scored the same way, with H0 / H1 judged over all visible satellites (`make_figures.consistent_roc`, from `system/per_run.json`). Solid/dashed measured curves are from the trajectory; the black dashed and dotted curves are the analytic one-neighbour ROC at fixed geometry, labelled "theory (fixed geometry)" |
-| `figures/tradeoff.png`, `.pdf` | Fig. 4, handovers vs late-HO time on both channels | A3 and CHO Pareto frontiers and CUSUM at ARL0 = 10, 30, 100, 300 and 1000, with 95% t error bars. CUSUM ARL0=3 is omitted from the plot only (it is a high false-alarm operating point; the numbers stay in the json and the console). There are no in-plot titles; the caption belongs in the paper |
-| `theory/validation.png`, `.pdf` | Fig. 2, theory vs Monte Carlo | Written by `validate_theory.py` and redrawn by `make_figures.py` from `theory/validation.json` |
-| `figures/system_results.png`, `.pdf` | supplementary three-panel view of `system_benchmark.py` | Not required in the 6-page report |
+| `figures/roc.png` | Fig. 3, per-epoch ROC | Every detector is scored the same way, with H0 / H1 judged over all visible satellites (`make_figures.consistent_roc`, from `system/per_run.json`). Solid/dashed measured curves are from the trajectory; the black dashed and dotted curves are the analytic one-neighbour ROC at fixed geometry, labelled "theory (fixed geometry)" |
+| `figures/tradeoff.png` | Fig. 4, handovers vs late-HO time on both channels | A3 and CHO Pareto frontiers and CUSUM at ARL0 = 10, 30, 100, 300 and 1000, with 95% t error bars. CUSUM ARL0=3 is omitted from the plot only (it is a high false-alarm operating point; the numbers stay in the json and the console). Panel titles read (a) Original channel and (b) Realistic channel; the full caption belongs in the paper |
+| `theory/validation.png` | Fig. 2, theory vs Monte Carlo | Written by `validate_theory.py` and redrawn by `make_figures.py` from `theory/validation.json` |
+| `figures/system_results.png` | supplementary three-panel view of `system_benchmark.py` | Not required in the 6-page report |
 
 `bench.py` still writes a diagnostic `benchmark.png` in each campaign folder; that figure is not used in the report.
 
