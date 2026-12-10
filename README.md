@@ -179,7 +179,7 @@ this repository (`.gitignore`), so only the PNG files are shipped.
 | `figures/roc.png` | Fig. 3, per-epoch ROC | Every detector is scored the same way, with H0 / H1 judged over all visible satellites (`make_figures.consistent_roc`, from `system/per_run.json`). Solid/dashed measured curves are from the trajectory; the black dashed and dotted curves are the analytic one-neighbour ROC at fixed geometry, labelled "theory (fixed geometry)" |
 | `figures/tradeoff.png` | Fig. 4, handovers vs late-HO time on both channels | A3 and CHO Pareto frontiers and CUSUM at ARL0 = 10, 30, 100, 300 and 1000, with 95% t error bars. CUSUM ARL0=3 is omitted from the plot only (it is a high false-alarm operating point; the numbers stay in the json and the console). Panel titles read (a) Original channel and (b) Realistic channel; the full caption belongs in the paper |
 | `theory/validation.png` | Fig. 2, theory vs Monte Carlo | Written by `validate_theory.py` and redrawn by `make_figures.py` from `theory/validation.json` |
-| `figures/system_results.png` | supplementary three-panel view of `system_benchmark.py` | Not required in the 6-page report |
+| `figures/system_results.png` | supplementary three-panel view of `system_benchmark.py` | Is not included in the paper |
 
 `bench.py` still writes a diagnostic `benchmark.png` in each campaign folder; that figure is not used in the report.
 
