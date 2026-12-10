@@ -1,0 +1,102 @@
+pass 1/4 done
+pass 2/4 done
+pass 3/4 done
+pass 4/4 done
+CUSUM ARL0=3: predicted FA time 1 s (boundary rho=eta), observed 5 s (6069 FAs)
+CUSUM ARL0=10: predicted FA time 3 s (boundary rho=eta), observed 36 s (791 FAs)
+CUSUM ARL0=30: predicted FA time 9 s (boundary rho=eta), observed 162 s (164 FAs)
+CUSUM ARL0=100: predicted FA time 30 s (boundary rho=eta), observed 505 s (50 FAs)
+CUSUM ARL0=300: predicted FA time 90 s (boundary rho=eta), observed 893 s (27 FAs)
+CUSUM ARL0=1000: predicted FA time 300 s (boundary rho=eta), observed 1665 s (14 FAs)
+
+Single-pass check (per hour): plain A3 off=1 -> 3569 HO/h, CUSUM h=1.25 -> 587 HO/h (earlier single-pass run on the original channel: about 1660 and 96 HO/h; compare only for --passes 1)
+Predicted FA time assumes every neighbour sits exactly at rho=eta, so treat it as a lower bound on the observed one.
+
+Matched late-HO time: handovers per pass (mean)
+  CUSUM setting      LATE%   CUSUM HO   A3+L3+TTT HO   CHO+TTT HO
+  ARL0=3            20.56      389.3          124.4        142.9
+  ARL0=10           21.74      115.5          106.5        110.0
+  ARL0=30           25.99       66.1           73.4         68.3
+  ARL0=100          29.86       46.1           48.4         47.4
+  ARL0=300          32.99       37.8           38.8         37.9
+  ARL0=1000         35.24       32.0           34.0         31.8
+
+Paired difference, CUSUM minus baseline (handovers per pass, mean +- 95% t-CI; * = CI excludes 0)
+  ARL0=3      vs A3+L3+TTT: +264.85 +- 22.08 (+212.8%)*   vs CHO+TTT: +246.37 +- 20.95 (+172.4%)*
+  ARL0=10     vs A3+L3+TTT:  +8.90 +- 2.43 ( +8.4%)*   vs CHO+TTT:  +5.50 +- 2.64 ( +5.0%)*
+  ARL0=30     vs A3+L3+TTT:  -7.35 +- 2.02 (-10.0%)*   vs CHO+TTT:  -2.26 +- 2.02 ( -3.3%)*
+  ARL0=100    vs A3+L3+TTT:  -2.36 +- 1.55 ( -4.9%)*   vs CHO+TTT:  -1.29 +- 1.48 ( -2.7%) 
+  ARL0=300    vs A3+L3+TTT:  -1.07 +- 1.30 ( -2.7%)    vs CHO+TTT:  -0.13 +- 1.19 ( -0.3%) 
+  ARL0=1000   vs A3+L3+TTT:  -2.03 +- 0.96 ( -6.0%)*   vs CHO+TTT:  +0.17 +- 1.23 ( +0.5%) 
+
+Paired difference, CUSUM minus baseline (false handovers per pass, mean +- 95% t-CI; * = CI excludes 0)
+  ARL0=3      vs A3+L3+TTT: +125.74 +- 9.25*   vs CHO+TTT: +117.42 +- 8.54*
+  ARL0=10     vs A3+L3+TTT:  +1.02 +- 1.69    vs CHO+TTT:  +0.43 +- 1.43 
+  ARL0=30     vs A3+L3+TTT:  -2.59 +- 0.79*   vs CHO+TTT:  -1.39 +- 0.85*
+  ARL0=100    vs A3+L3+TTT:  -0.76 +- 0.47*   vs CHO+TTT:  -0.78 +- 0.47*
+  ARL0=300    vs A3+L3+TTT:  -0.02 +- 0.31    vs CHO+TTT:  -0.09 +- 0.30 
+  ARL0=1000   vs A3+L3+TTT:  -0.17 +- 0.25    vs CHO+TTT:  +0.05 +- 0.19 
+
+Paired difference, CUSUM minus baseline (wrong-target handovers per pass, mean +- 95% t-CI; * = CI excludes 0)
+  ARL0=3      vs A3+L3+TTT: +73.75 +- 10.26*   vs CHO+TTT: +67.83 +- 10.24*
+  ARL0=10     vs A3+L3+TTT:  +6.84 +- 1.96*   vs CHO+TTT:  +4.23 +- 2.07*
+  ARL0=30     vs A3+L3+TTT:  -2.57 +- 1.45*   vs CHO+TTT:  +0.26 +- 1.18 
+  ARL0=100    vs A3+L3+TTT:  -0.19 +- 1.13    vs CHO+TTT:  +0.27 +- 1.20 
+  ARL0=300    vs A3+L3+TTT:  -1.78 +- 0.86*   vs CHO+TTT:  -0.52 +- 0.97 
+  ARL0=1000   vs A3+L3+TTT:  -1.50 +- 0.89*   vs CHO+TTT:  +0.65 +- 1.07 
+
+Handover breakdown per pass (mean over runs): CUSUM settings and the A3 / CHO frontier settings
+  setting                     HO  correct  wrong   false     PP  LATE%  delay s  missed
+  CUSUM ARL0=3             389.3    135.7  101.9   151.7   59.7  20.56     0.34    70.8
+  CUSUM ARL0=10            115.5     64.8   30.9    19.8    2.6  21.74     1.02   100.8
+  CUSUM ARL0=30             66.1     44.8   17.2     4.1    0.2  25.99     1.90   112.7
+  CUSUM ARL0=100            46.1     34.1   10.7     1.2    0.0  29.86     2.93   116.0
+  CUSUM ARL0=300            37.8     29.6    7.5     0.7    0.0  32.99     3.82   117.8
+  CUSUM ARL0=1000           32.0     24.9    6.7     0.3    0.0  35.24     4.66   116.9
+  DIAG CUSUM h=1.25        146.8     76.0   38.0    32.9    6.7  20.59     0.81    94.5
+  A3 off=0 ttt=1 k=4       396.2    142.7   71.0   182.5   82.2  16.27     0.26    60.7
+  A3 off=1 ttt=1 k=4       291.5    119.3   55.4   116.8   38.9  16.86     0.38    71.0
+  A3 off=2 ttt=1 k=4       222.2    103.4   43.3    75.5   19.3  17.92     0.52    79.1
+  A3 off=0 ttt=2 k=4       208.5     95.7   42.5    70.2   19.2  18.06     0.58    81.4
+  A3 off=3 ttt=1 k=4       170.8     87.6   35.5    47.8    9.5  19.17     0.69    89.0
+  A3 off=1 ttt=2 k=4       159.3     82.7   34.6    42.1    7.0  19.20     0.74    89.7
+  A3 off=2 ttt=2 k=4       121.8     69.4   27.6    24.8    2.5  20.67     0.96    98.2
+  A3 off=3 ttt=2 k=4        95.8     59.7   21.6    14.6    0.7  22.50     1.26   105.2
+  A3 off=1 ttt=4 k=4        83.2     51.5   22.0     9.7    0.2  24.58     1.59   108.6
+  A3 off=4 ttt=2 k=4        76.3     50.5   17.9     8.0    0.3  24.84     1.63   110.3
+  A3 off=1 ttt=4 k=0        72.2     45.5   20.6     6.2    0.3  26.45     1.84   111.6
+  A3 off=2 ttt=4 k=4        65.7     44.2   16.9     4.7    0.0  26.84     2.03   112.8
+  A3 off=8 ttt=1 k=4        60.7     42.5   12.6     5.6    0.2  28.82     2.24   114.5
+  A3 off=2 ttt=4 k=0        58.7     40.0   15.9     2.8    0.1  28.83     2.40   113.3
+  A3 off=3 ttt=4 k=4        52.8     37.8   12.8     2.3    0.0  29.04     2.55   115.8
+  A3 off=6 ttt=2 k=4        49.5     36.8   10.3     2.4    0.0  29.18     2.59   115.5
+  A3 off=3 ttt=4 k=0        46.6     33.3   11.9     1.4    0.0  31.10     3.00   115.7
+  A3 off=4 ttt=4 k=4        42.4     31.9    9.4     1.1    0.0  31.35     3.22   116.5
+  A3 off=4 ttt=4 k=0        37.5     27.7    9.2     0.6    0.0  33.63     3.70   117.3
+  A3 off=8 ttt=2 k=4        35.6     28.6    6.2     0.8    0.0  34.69     3.94   118.2
+  A3 off=2 ttt=8 k=4        34.6     25.5    8.6     0.6    0.0  35.11     4.38   117.8
+  A3 off=6 ttt=4 k=4        29.0     23.7    5.2     0.1    0.0  36.31     4.90   116.8
+  A3 off=6 ttt=4 k=0        24.9     20.1    4.7     0.1    0.0  39.76     5.80   116.0
+  A3 off=2 ttt=8 k=0        23.2     18.9    4.2     0.1    0.0  40.84     6.62   115.1
+  A3 off=8 ttt=4 k=4        20.4     17.6    2.8     0.0    0.0  42.39     7.27   113.7
+  A3 off=3 ttt=8 k=0        19.5     16.4    3.1     0.1    0.0  44.14     7.89   113.0
+  A3 off=8 ttt=4 k=0        18.0     15.8    2.1     0.0    0.0  46.02     8.68   112.1
+  A3 off=6 ttt=8 k=4        16.9     14.4    2.5     0.0    0.0  46.43     9.14   111.1
+  A3 off=4 ttt=8 k=0        16.8     14.7    2.1     0.0    0.0  47.03     9.59   110.5
+  A3 off=8 ttt=8 k=4        12.9     11.9    1.0     0.0    0.0  52.90    12.60   105.8
+  A3 off=6 ttt=8 k=0        12.6     11.4    1.1     0.0    0.0  53.02    13.21   104.5
+  A3 off=8 ttt=8 k=0         8.5      8.2    0.2     0.0    0.0  58.85    17.33   101.5
+  CHO off=0 ttt=1          704.5    205.0  123.6   375.9  291.3  16.85     0.11    41.4
+  CHO off=2 ttt=1          332.8    123.7   66.9   142.1   75.5  16.99     0.34    68.3
+  CHO off=2 ttt=2          189.3     88.4   42.2    58.6   15.2  18.61     0.64    84.1
+  CHO off=4 ttt=1          167.8     82.6   39.6    45.6    9.2  19.67     0.73    89.7
+  CHO off=4 ttt=2          109.0     63.6   26.5    18.9    0.8  21.78     1.12   101.0
+  CHO off=2 ttt=4          105.3     58.4   28.1    18.9    0.7  22.99     1.27   103.9
+  CHO off=6 ttt=1          100.5     60.8   24.6    15.2    0.6  23.29     1.27   103.8
+  CHO off=6 ttt=2           69.2     46.5   17.0     5.8    0.0  25.70     1.81   112.4
+  CHO off=4 ttt=4           65.7     44.1   16.9     4.7    0.0  26.86     2.03   112.9
+  CHO off=8 ttt=1           64.6     42.6   16.8     5.2    0.0  26.96     2.02   114.4
+  CHO off=8 ttt=2           44.9     33.8    9.5     1.6    0.0  30.27     2.86   117.9
+  CHO off=6 ttt=4           42.3     31.8    9.4     1.1    0.0  31.34     3.23   116.5
+  CHO off=8 ttt=4           28.9     23.7    5.2     0.1    0.0  36.33     4.90   117.0
+saved benchmark_results.json, per_run.json, h_locked.json, paired.json, benchmark.png, console.txt in results/snr-10_shadow-4_p4_s10/

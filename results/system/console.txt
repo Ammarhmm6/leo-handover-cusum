@@ -1,0 +1,49 @@
+A3 1                 HO   414.5  false  220.2  wrong  56.0  PP 160.1  LATE  9.16%  PFA 0.0808  PD 0.5051  (34 s)
+A3 3                 HO   215.3  false  116.4  wrong  25.5  PP  72.0  LATE  6.89%  PFA 0.0417  PD 0.3565  (68 s)
+A3 6                 HO    88.1  false   45.6  wrong   8.6  PP  18.6  LATE  6.85%  PFA 0.0163  PD 0.1697  (102 s)
+NP-conv 0.2          HO    74.6  false   38.3  wrong   5.7  PP  15.3  LATE  6.86%  PFA 0.0137  PD 0.1524  (150 s)
+NP-CHO 0.5           HO   228.6  false  120.9  wrong  35.2  PP  63.7  LATE  8.28%  PFA 0.0499  PD 0.4613  (195 s)
+NP-CHO 0.2           HO    82.3  false   43.1  wrong   7.9  PP  15.8  LATE  6.52%  PFA 0.0167  PD 0.2224  (241 s)
+CUSUM ARL0=3         HO   116.5  false   62.1  wrong  12.5  PP  29.7  LATE  5.66%  PFA 0.0219  PD 0.2498  (291 s)
+CUSUM ARL0=10        HO    20.5  false    4.2  wrong   0.6  PP   0.5  LATE  6.79%  PFA 0.0015  PD 0.0797  (326 s)
+CUSUM ARL0=30        HO    18.4  false    0.4  wrong   0.0  PP   0.0  LATE 11.89%  PFA 0.0001  PD 0.0508  (362 s)
+CUSUM ARL0=100       HO    18.4  false    0.0  wrong   0.0  PP   0.0  LATE 15.90%  PFA 0.0000  PD 0.0388  (397 s)
+CUSUM ARL0=300       HO    18.4  false    0.0  wrong   0.0  PP   0.0  LATE 18.14%  PFA 0.0000  PD 0.0339  (430 s)
+CUSUM ARL0=1000      HO    18.3  false    0.0  wrong   0.0  PP   0.0  LATE 20.66%  PFA 0.0000  PD 0.0296  (465 s)
+DIAG CUSUM h=1.25    HO    24.1  false    9.4  wrong   1.2  PP   0.9  LATE  4.69%  PFA 0.0033  PD 0.0977  (498 s)
+A3 2 K=10            HO    18.0  false    2.7  wrong   0.0  PP   0.0  LATE  3.42%  PFA 0.0009  PD 0.1515  (553 s)
+A3 -2                HO   917.0  false  472.7  wrong 129.8  PP 405.6  LATE 15.86%  PFA 0.1874  PD 0.6611  (587 s)
+A3 -1                HO   732.7  false  381.7  wrong 102.7  PP 314.3  LATE 13.21%  PFA 0.1467  PD 0.6271  (619 s)
+A3 0                 HO   563.4  false  297.5  wrong  76.2  PP 231.6  LATE 11.02%  PFA 0.1115  PD 0.5745  (651 s)
+A3 2                 HO   305.3  false  164.2  wrong  38.0  PP 111.4  LATE  7.82%  PFA 0.0594  PD 0.4416  (684 s)
+A3 4                 HO   157.5  false   83.6  wrong  19.0  PP  48.0  LATE  6.34%  PFA 0.0298  PD 0.2902  (718 s)
+A3 8                 HO    50.0  false   22.4  wrong   3.6  PP   7.4  LATE  8.47%  PFA 0.0082  PD 0.0950  (751 s)
+A3 10                HO    31.0  false   10.1  wrong   1.4  PP   2.2  LATE 11.85%  PFA 0.0038  PD 0.0551  (785 s)
+A3 12                HO    24.6  false    5.7  wrong   1.0  PP   1.1  LATE 18.15%  PFA 0.0023  PD 0.0333  (819 s)
+NP-conv 0.5          HO   183.9  false   99.4  wrong  21.4  PP  58.8  LATE  6.55%  PFA 0.0355  PD 0.3229  (863 s)
+NP-conv 0.3          HO   109.2  false   57.6  wrong  10.6  PP  27.3  LATE  6.40%  PFA 0.0205  PD 0.2172  (909 s)
+NP-conv 0.1          HO    43.3  false   18.0  wrong   3.4  PP   5.6  LATE  9.11%  PFA 0.0066  PD 0.0811  (955 s)
+NP-conv 0.05         HO    28.6  false    8.8  wrong   1.2  PP   1.6  LATE 12.96%  PFA 0.0034  PD 0.0484  (1001 s)
+NP-conv 0.01         HO    18.4  false    2.0  wrong   0.5  PP   0.3  LATE 29.78%  PFA 0.0009  PD 0.0180  (1048 s)
+NP-CHO 0.3           HO   121.1  false   65.3  wrong  13.5  PP  27.8  LATE  6.86%  PFA 0.0256  PD 0.2984  (1095 s)
+NP-CHO 0.1           HO    47.3  false   22.4  wrong   3.2  PP   6.2  LATE  7.84%  PFA 0.0086  PD 0.1157  (1140 s)
+NP-CHO 0.05          HO    29.6  false    9.8  wrong   1.5  PP   1.8  LATE 11.22%  PFA 0.0039  PD 0.0641  (1187 s)
+NP-CHO 0.01          HO    18.4  false    2.1  wrong   0.5  PP   0.0  LATE 26.51%  PFA 0.0010  PD 0.0221  (1235 s)
+
+Selected settings per 900 s pass (mean +- 95% t half-width over seeds)
+  setting                            HO            false            wrong               PP           LATE %          delay s
+  A3 1                    414.5 +- 11.9     220.2 +- 8.7      56.0 +- 7.0    160.1 +- 12.8     9.16 +- 0.43     0.12 +- 0.01
+  A3 3                     215.3 +- 9.6     116.4 +- 5.6      25.5 +- 4.0      72.0 +- 6.0     6.89 +- 0.48     0.31 +- 0.02
+  A3 6                      88.1 +- 8.9      45.6 +- 5.7       8.6 +- 2.3      18.6 +- 3.4     6.85 +- 0.83     1.11 +- 0.20
+  NP-conv 0.2               74.6 +- 6.7      38.3 +- 3.8       5.7 +- 1.6      15.3 +- 1.7     6.86 +- 0.85     1.32 +- 0.20
+  NP-CHO 0.5              228.6 +- 10.7     120.9 +- 6.8      35.2 +- 4.0      63.7 +- 8.1     8.28 +- 0.67     0.38 +- 0.03
+  NP-CHO 0.2                82.3 +- 5.7      43.1 +- 3.0       7.9 +- 2.0      15.8 +- 2.4     6.52 +- 0.79     1.14 +- 0.22
+  CUSUM ARL0=3             116.5 +- 9.6      62.1 +- 5.4      12.5 +- 3.5      29.7 +- 5.1     5.66 +- 0.47     0.62 +- 0.10
+  CUSUM ARL0=10             20.5 +- 1.1       4.2 +- 1.5       0.6 +- 0.5       0.5 +- 0.5     6.79 +- 0.98     3.40 +- 0.51
+  CUSUM ARL0=30             18.4 +- 0.4       0.4 +- 0.5       0.0 +- 0.0       0.0 +- 0.0    11.89 +- 0.83     5.63 +- 0.28
+  CUSUM ARL0=100            18.4 +- 0.4       0.0 +- 0.0       0.0 +- 0.0       0.0 +- 0.0    15.90 +- 0.93     7.47 +- 0.38
+  CUSUM ARL0=300            18.4 +- 0.4       0.0 +- 0.0       0.0 +- 0.0       0.0 +- 0.0    18.14 +- 0.93     8.56 +- 0.34
+  CUSUM ARL0=1000           18.3 +- 0.5       0.0 +- 0.0       0.0 +- 0.0       0.0 +- 0.0    20.66 +- 1.02     9.71 +- 0.37
+  DIAG CUSUM h=1.25         24.1 +- 1.7       9.4 +- 1.9       1.2 +- 0.6       0.9 +- 0.6     4.69 +- 0.58     2.53 +- 0.32
+  A3 2 K=10                 18.0 +- 0.0       2.7 +- 1.1       0.0 +- 0.0       0.0 +- 0.0     3.42 +- 0.42     1.72 +- 0.22
+saved system.json, per_run.json, h_locked.json, console.txt in results/system/

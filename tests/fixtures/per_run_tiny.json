@@ -1,0 +1,14 @@
+{
+  "A3 off=0 ttt=1 k=0": [
+    {"HO": 10, "PP": 1, "LATE": 5.0, "FA": 2, "H0_s": 9.0, "CORRECT": 7, "WRONG": 1, "DELAY_s": 0.3, "DETECTED": 8, "MISSED": 2},
+    {"HO": 12, "PP": 0, "LATE": 7.0, "FA": 1, "H0_s": 8.4, "CORRECT": 10, "WRONG": 1, "DELAY_s": 0.6, "DETECTED": 11, "MISSED": 1},
+    {"HO": 11, "PP": 2, "LATE": 6.0, "FA": 0, "H0_s": 9.3, "CORRECT": 11, "WRONG": 0, "DELAY_s": 0.0, "DETECTED": 11, "MISSED": 3},
+    {"HO": 13, "PP": 1, "LATE": 8.0, "FA": 3, "H0_s": 8.1, "CORRECT": 9, "WRONG": 1, "DELAY_s": 0.9, "DETECTED": 10, "MISSED": 0}
+  ],
+  "CUSUM ARL0=30": [
+    {"HO": 4, "PP": 0, "LATE": 10.0, "FA": 0, "H0_s": 9.6, "CORRECT": 4, "WRONG": 0, "DELAY_s": 3.0, "DETECTED": 4, "MISSED": 1},
+    {"HO": 6, "PP": 0, "LATE": 12.0, "FA": 1, "H0_s": 9.0, "CORRECT": 4, "WRONG": 1, "DELAY_s": 2.4, "DETECTED": 5, "MISSED": 0},
+    {"HO": 5, "PP": 0, "LATE": 11.0, "FA": 0, "H0_s": 9.3, "CORRECT": 5, "WRONG": 0, "DELAY_s": 2.7, "DETECTED": 5, "MISSED": 2},
+    {"HO": 5, "PP": 0, "LATE": 11.0, "FA": 0, "H0_s": 9.3, "CORRECT": 5, "WRONG": 0, "DELAY_s": 3.3, "DETECTED": 5, "MISSED": 1}
+  ]
+}
