@@ -1,6 +1,7 @@
-"""Theory against Monte Carlo at fixed geometry: Table I, Table II and Fig. 2 of the paper, plus the analytic ROC.
+"""Theory against Monte Carlo at fixed geometry: the NP threshold table, the theory vs Monte Carlo table (Table I of the
+paper) and Fig. 2, plus the analytic ROC.
 
-  (a) Table I: NP threshold gamma (dB) and fading margin gamma_dB - 10 log10(eta) for alpha = 0.05, N neighbours.
+  (a) NP threshold table: gamma (dB) and fading margin gamma_dB - 10 log10(eta) for alpha = 0.05, N neighbours.
   (b) Single-shot NP detector: probability of triggering vs the true margin above the hysteresis boundary
       (theory SRModel.p_trigger against Monte Carlo), N = 1 and 3, alpha = 0.05.
   (c) CUSUM average run length vs threshold h: Brook-Evans theory (SRModel.arl) against Monte Carlo, for
