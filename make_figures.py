@@ -5,9 +5,9 @@
                                             results/system/system.json, with the analytic
                                             fixed-geometry ROC from results/theory/roc_analytic.json
   results/figures/tradeoff.png|.pdf         Fig. 4: handovers vs late-HO time, original and realistic
-                                            channel, with the A3 and CHO Pareto frontiers
-                                            (bench.py 4-pass folders). CUSUM ARL0=3 is omitted
-                                            from the plot only.
+                                            channel: every tuned A3 / CHO setting (light dots), the
+                                            A3 and CHO Pareto frontiers and CUSUM for all ARL0
+                                            targets (bench.py 4-pass folders).
   results/figures/system_results.png|.pdf   supplementary three-panel view of system_benchmark.py
   results/theory/validation.png|.pdf        Fig. 2: regenerated from results/theory/validation.json
                                             (also written by validate_theory.py)
@@ -180,31 +180,41 @@ def plot_roc_and_system(S):
 
 
 def plot_tradeoff(have):
-    """Fig. 4: two-column figure, A3/CHO frontiers and CUSUM (ARL0>=10), with 95% t error bars."""
-    fig, axs = plt.subplots(1, len(have), figsize=(style.DBL_W, 2.85), squeeze=False)
-    letters = ("a", "b")
-    handles = labels = None
-    for i, (ax, (channel, path)) in enumerate(zip(axs[0], have.items())):
-        with open(path) as fh:
-            agg = json.load(fh)
-        for fam, (c, mk, ls, lab) in ((k, style.FAMILY[k]) for k in ("A3", "CHO", "CUSUM")):
-            names = frontier_names(agg, fam) if fam != "CUSUM" else cusum_plot_names(agg)
-            late = [agg[n]["LATE"][0] for n in names]
-            ho = [agg[n]["HO"][0] for n in names]
-            xerr = [agg[n]["LATE"][1] for n in names]
-            yerr = [agg[n]["HO"][1] for n in names]
-            ax.errorbar(late, ho, xerr=xerr, yerr=yerr, color=c, marker=mk, ls=ls, ms=4.5,
-                        lw=1.15, capsize=1.6, elinewidth=0.65, label=lab)
-        ax.set(xlabel="Late-handover time (%)", ylabel="Handovers per 900 s pass", yscale="log")
-        style.decorate(ax, legend=False)
-        style.panel_label(ax, f"({letters[i]}) {channel}", loc="upper right")
-        handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=3,
-               frameon=False, fontsize=8, handlelength=2.6)
-    fig.tight_layout(w_pad=1.6, rect=(0, 0.10, 1, 1))
-    style.save(fig, os.path.join(OUT, "tradeoff"))
-    plt.close(fig)
-    print(f"wrote {OUT}/tradeoff.png|.pdf ({', '.join(have)}; CUSUM ARL0=3 omitted from the plot)")
+    """Fig. 4: handovers vs late-HO time on both channels (two panels, each with its own title and legend).
+
+    Every tuned A3 / CHO setting is a light dot; the A3 and CHO Pareto frontiers are lines; CUSUM with h(N)
+    locked is drawn for all ARL0 targets (3 to 1000). Means over the 40 paired runs; the 95% intervals are in
+    benchmark_results.json and in the console tables."""
+    col = {"A3": "#1f77d4", "CHO": "#17b890", "CUSUM": "#d6342c"}
+    mk = {"A3": "o", "CHO": "s", "CUSUM": "D"}
+    lab = {"A3": "A3 + L3 + TTT", "CHO": "CHO + TTT", "CUSUM": "CUSUM, h(N) locked"}
+    with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"], "font.size": 8,
+                         "axes.titlesize": 10, "axes.labelsize": 9, "legend.fontsize": 7}):
+        fig, axs = plt.subplots(1, len(have), figsize=(11, 4.2), squeeze=False)
+        for ax, (channel, path) in zip(axs[0], have.items()):
+            with open(path) as fh:
+                agg = json.load(fh)
+            for fam in ("A3", "CHO"):                                   # every tuned setting, light
+                allf = [n for n in agg if n.startswith(fam)]
+                ax.plot([agg[n]["LATE"][0] for n in allf], [agg[n]["HO"][0] for n in allf], ls="none",
+                        marker=mk[fam], ms=4, color=col[fam], alpha=0.35, markeredgewidth=0, zorder=1)
+            for fam in ("A3", "CHO", "CUSUM"):
+                if fam == "CUSUM":
+                    names = sorted((n for n in agg if n.startswith("CUSUM ARL0=")),
+                                   key=lambda n: int(n.split("=")[1]))
+                else:
+                    names = frontier_names(agg, fam)
+                ax.plot([agg[n]["LATE"][0] for n in names], [agg[n]["HO"][0] for n in names], color=col[fam],
+                        marker=mk[fam], ms=3.5, lw=1.4, label=lab[fam], zorder=3 if fam == "CUSUM" else 2)
+            ax.set(xlabel="Late-handover time (%)", ylabel="Handovers per 900 s pass", yscale="log", title=channel)
+            ax.grid(True, alpha=0.3, linewidth=0.4)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.legend(loc="upper right", frameon=False, handlelength=2.2)
+        fig.tight_layout(w_pad=2.5)
+        fig.savefig(os.path.join(OUT, "tradeoff.pdf"))
+        fig.savefig(os.path.join(OUT, "tradeoff.png"), dpi=200)
+        plt.close(fig)
+    print(f"wrote {OUT}/tradeoff.png|.pdf ({', '.join(have)})")
 
 
 def main():

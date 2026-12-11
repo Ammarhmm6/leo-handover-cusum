@@ -112,7 +112,7 @@ def plot_validation(out, base):
     for a in ax:
         decorate(a, legend=False)
     ax[0].legend(frameon=False, loc="upper left", handlelength=2.2, borderaxespad=0.3)
-    ax[1].legend(frameon=False, loc="lower right", handlelength=2.2, borderaxespad=0.3, fontsize=7)
+    ax[1].legend(frameon=False, loc="upper left", handlelength=2.2, borderaxespad=0.3, fontsize=7)
     fig.tight_layout(w_pad=1.4)
     for a, lab in zip(ax, (r"(a) NP detector, $\alpha=0.05$", "(b) CUSUM average run length")):
         a.text(0.5, -0.28, lab, transform=a.transAxes, ha="center", va="top", fontsize=9)
